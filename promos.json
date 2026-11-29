@@ -1,19 +1,19 @@
 {
- "updated": "2026-11-29T22:47+00:00",
+ "updated": "2026-11-29T22:55+00:00",
  "meta": {
   "Copec": {
    "ok": false,
-   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\r\n",
+   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\n",
    "kept_previous": 0
   },
   "Shell": {
    "ok": false,
-   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\r\n",
+   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\n",
    "kept_previous": 0
   },
   "Aramco": {
    "ok": false,
-   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\r\n",
+   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\n",
    "kept_previous": 0
   }
  },
