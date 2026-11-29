@@ -1,6 +1,6 @@
 """Lee las páginas oficiales de promos (Copec, Shell, Aramco), las convierte a JSON
 con Claude y escribe promos.json, que la app AutoDocs descarga sola."""
-import json, os, re, sys, time, datetime, urllib.request, urllib.error
+import json, os, re, sys, time, datetime, subprocess
 
 SOURCES = {
     "Copec": "https://ww2.copec.cl/personas/promociones",
@@ -64,21 +64,23 @@ def chunks(text, n=CHUNK, maxn=4):
     return out[:maxn]
 
 def ask(prompt):
-    req = urllib.request.Request(API, data=json.dumps(
-        {"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}]}).encode(),
-        headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json",
-                 "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            body = r.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        raise RuntimeError("HTTP %s de GitHub Models: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
-    if not body.strip():
+    """Mismo comando que la documentación oficial de GitHub Models (curl -L mantiene el POST al redirigir)."""
+    payload = json.dumps({"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}]})
+    r = subprocess.run(
+        ["curl", "-sS", "-L", "--fail-with-body", "--max-time", "120", "-X", "POST", API,
+         "-H", "Accept: application/vnd.github+json",
+         "-H", "Authorization: Bearer " + os.environ["GITHUB_TOKEN"],
+         "-H", "X-GitHub-Api-Version: 2022-11-28",
+         "-H", "Content-Type: application/json", "--data-binary", "@-"],
+        input=payload, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("curl %s: %s %s" % (r.returncode, r.stderr.strip()[:200], r.stdout.strip()[:300]))
+    if not r.stdout.strip():
         raise RuntimeError("GitHub Models devolvió una respuesta vacía")
     try:
-        return json.loads(body)["choices"][0]["message"]["content"] or ""
+        return json.loads(r.stdout)["choices"][0]["message"]["content"] or ""
     except Exception:
-        raise RuntimeError("Respuesta inesperada de GitHub Models: " + body[:300])
+        raise RuntimeError("Respuesta inesperada de GitHub Models: " + r.stdout[:300])
 
 def extract(st, text, today):
     items = []
