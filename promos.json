@@ -1,19 +1,19 @@
 {
- "updated": "2026-11-29T22:41+00:00",
+ "updated": "2026-11-29T22:47+00:00",
  "meta": {
   "Copec": {
    "ok": false,
-   "error": "Expecting value: line 1 column 1 (char 0)",
+   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\r\n",
    "kept_previous": 0
   },
   "Shell": {
    "ok": false,
-   "error": "Expecting value: line 1 column 1 (char 0)",
+   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\r\n",
    "kept_previous": 0
   },
   "Aramco": {
    "ok": false,
-   "error": "Expecting value: line 1 column 1 (char 0)",
+   "error": "RuntimeError: Respuesta inesperada de GitHub Models: OK\r\n",
    "kept_previous": 0
   }
  },
