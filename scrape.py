@@ -1,6 +1,6 @@
 """Lee las páginas oficiales de promos (Copec, Shell, Aramco), las convierte a JSON
 con Claude y escribe promos.json, que la app AutoDocs descarga sola."""
-import json, os, re, sys, time, datetime, urllib.request
+import json, os, re, sys, time, datetime, urllib.request, urllib.error
 
 SOURCES = {
     "Copec": "https://ww2.copec.cl/personas/promociones",
@@ -67,17 +67,30 @@ def ask(prompt):
     req = urllib.request.Request(API, data=json.dumps(
         {"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}]}).encode(),
         headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json",
-                 "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+                 "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            body = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %s de GitHub Models: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+    if not body.strip():
+        raise RuntimeError("GitHub Models devolvió una respuesta vacía")
+    try:
+        return json.loads(body)["choices"][0]["message"]["content"] or ""
+    except Exception:
+        raise RuntimeError("Respuesta inesperada de GitHub Models: " + body[:300])
 
 def extract(st, text, today):
     items = []
     for c in chunks(text):
         raw = ask(PROMPT.format(today=today, st=st, text=c))
-        i, j = raw.find("["), raw.rfind("]")
-        if i >= 0 <= j:
-            items += json.loads(raw[i:j + 1])
+        print("  respuesta del modelo:", repr(raw[:200]))
+        m = re.search(r"\[.*\]", raw, re.S)
+        if m:
+            try:
+                items += json.loads(m.group(0))
+            except ValueError as e:
+                print("  no pude leer el JSON:", e)
         time.sleep(5)            # respeta el límite de consultas por minuto
     seen, uniq = set(), []
     for p in items:
@@ -96,6 +109,7 @@ def main():
     for st, url in SOURCES.items():
         try:
             text = page_text(url)
+            print("%s: texto de la página: %d caracteres. Inicio: %r" % (st, len(text), text[:150]))
             got = normalize(extract(st, text, today), st, today)
             print(f"{st}: {len(text)} caracteres de texto, {len(got)} promos")
             if not got:
@@ -106,7 +120,7 @@ def main():
             # si falla una fuente, conserva lo último bueno de esa cadena (sin vencidas)
             old = normalize([p for p in prev.get("promos", []) if p.get("st") == st], st, today)
             promos += old
-            meta[st] = {"ok": False, "error": str(e)[:120], "kept_previous": len(old)}
+            meta[st] = {"ok": False, "error": (type(e).__name__ + ": " + str(e))[:300], "kept_previous": len(old)}
             print(f"{st}: FALLÓ ({e}); se conservan {len(old)} anteriores", file=sys.stderr)
     json.dump({"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
                "meta": meta, "promos": promos}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
