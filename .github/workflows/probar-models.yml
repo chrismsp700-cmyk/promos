@@ -1,0 +1,34 @@
+name: Probar GitHub Models
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  models: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Catálogo (GET)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -i --max-time 60 https://models.github.ai/catalog/models \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" | head -c 1500
+      - name: Inferencia mínima (POST)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -i --max-time 60 https://models.github.ai/inference/chat/completions \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Responde solo: hola"}]}' | head -c 1500
+      - name: Mismo POST con otro modelo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -i --max-time 60 https://models.github.ai/inference/chat/completions \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Responde solo: hola"}]}' | head -c 1500
