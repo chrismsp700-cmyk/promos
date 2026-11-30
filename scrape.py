@@ -81,14 +81,14 @@ def _post(url, payload, token, hops=5):
             "Content-Type": "application/json"})
         try:
             r = opener.open(req, timeout=120)
-            return r.status, url, r.read().decode("utf-8", "replace"), chain
+            return r.status, url, r.read().decode("utf-8", "replace"), chain + ["headers:" + str({k: v for k, v in r.headers.items() if k.lower() in ("server", "via", "content-type", "x-github-request-id", "x-ratelimit-remaining", "retry-after")})]
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")
             if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
                 url = urllib.parse.urljoin(url, e.headers["Location"])
                 chain.append("%s %s" % (e.code, url))
                 continue
-            return e.code, url, body, chain
+            return e.code, url, body, chain + ["headers:" + str(dict(e.headers.items()))[:300]]
         except Exception as e:
             return 0, url, "%s: %s" % (type(e).__name__, e), chain
     return 0, url, "demasiadas redirecciones", chain
