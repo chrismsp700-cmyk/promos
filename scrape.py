@@ -7,8 +7,11 @@ SOURCES = {
     "Shell": "https://goplus.shell.cl/beneficios/",
     "Aramco": "https://www.aramcoestaciones.cl/alianzas-y-beneficios",
 }
-MODELS = [os.environ.get("GROQ_MODEL") or "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]   # gratis en Groq; si el 1.º falla se usa el 2.º
 API = "https://api.groq.com/openai/v1/chat/completions"
+MODELS_API = "https://api.groq.com/openai/v1/models"
+PREFER = ["gpt-oss-120b", "llama-3.3-70b", "llama-4-maverick", "llama-4-scout", "gpt-oss-20b", "llama-3.1-8b", "llama"]   # orden de preferencia
+SKIP = ("whisper", "tts", "guard", "orpheus", "playai", "embed", "safeguard", "allam", "compound")
+_models_cache = []
 CHUNK = 12000                    # el plan gratis limita el tamaño de cada consulta; se parte el texto
 OUT = "promos.json"
 
@@ -63,13 +66,38 @@ def chunks(text, n=CHUNK, maxn=4):
         out.append(cur)
     return out[:maxn]
 
+def pick_models(key):
+    """Pregunta a Groq qué modelos de chat hay hoy y los ordena por preferencia (los nombres cambian con el tiempo)."""
+    if _models_cache:
+        return _models_cache
+    forced = (os.environ.get("GROQ_MODEL") or "").strip()
+    req = urllib.request.Request(MODELS_API, headers={"Authorization": "Bearer " + key, "User-Agent": "promos-bot/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        ids = [m["id"] for m in json.loads(r.read().decode("utf-8")).get("data", []) if m.get("id")]
+    print("Modelos disponibles en Groq:", ids)
+    ids = [i for i in ids if not any(x in i.lower() for x in SKIP)]
+    def rank(i):
+        for n, p in enumerate(PREFER):
+            if p in i.lower():
+                return n
+        return len(PREFER)
+    ordered = ([forced] if forced else []) + sorted(ids, key=lambda i: (rank(i), i))
+    _models_cache.extend(ordered[:3])
+    return _models_cache
+
 def ask(prompt):
     """Consulta a Groq (API compatible con OpenAI). Si falla, el error trae estado y respuesta para diagnosticar."""
     key = os.environ.get("GROQ_API_KEY", "").strip()
     if not key:
         raise RuntimeError("Falta el secreto GROQ_API_KEY (Settings > Secrets and variables > Actions)")
+    try:
+        models = pick_models(key)
+    except Exception as e:
+        raise RuntimeError("No pude listar los modelos de Groq: %s: %s" % (type(e).__name__, e))
+    if not models:
+        raise RuntimeError("Groq no devolvió ningún modelo de chat para esta clave")
     diag = []
-    for model in MODELS:
+    for model in models:
         payload = json.dumps({"model": model, "temperature": 0, "messages": [{"role": "user", "content": prompt}]})
         for attempt in range(3):
             req = urllib.request.Request(API, data=payload.encode("utf-8"), method="POST", headers={
