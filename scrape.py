@@ -1,6 +1,6 @@
 """Lee las páginas oficiales de promos (Copec, Shell, Aramco), las convierte a JSON
 con Claude y escribe promos.json, que la app AutoDocs descarga sola."""
-import json, os, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
+import json, os, re, sys, time, datetime, subprocess, urllib.request, urllib.error, urllib.parse
 
 SOURCES = {
     "Copec": "https://ww2.copec.cl/personas/promociones",
@@ -70,8 +70,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 def _post(url, payload, token, hops=5):
-    """POST que sigue redirecciones REENVIANDO el cuerpo y la clave (curl -X POST -L a veces los pierde y el servidor contesta 'OK')."""
+    """POST que sigue redirecciones reenviando cuerpo y clave. Nunca lanza: devuelve (estado, url_final, cuerpo, cadena)."""
     opener = urllib.request.build_opener(_NoRedirect)
+    chain = [url]
     for _ in range(hops):
         req = urllib.request.Request(url, data=payload.encode("utf-8"), method="POST", headers={
             "Accept": "application/vnd.github+json",
@@ -80,31 +81,49 @@ def _post(url, payload, token, hops=5):
             "Content-Type": "application/json"})
         try:
             r = opener.open(req, timeout=120)
-            return r.status, url, r.read().decode("utf-8", "replace")
+            return r.status, url, r.read().decode("utf-8", "replace"), chain
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")
             if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
                 url = urllib.parse.urljoin(url, e.headers["Location"])
+                chain.append("%s %s" % (e.code, url))
                 continue
-            return e.code, url, body
-    return 0, url, "demasiadas redirecciones"
+            return e.code, url, body, chain
+        except Exception as e:
+            return 0, url, "%s: %s" % (type(e).__name__, e), chain
+    return 0, url, "demasiadas redirecciones", chain
+
+def _curl(url, payload, token):
+    r = subprocess.run(
+        ["curl", "-sS", "-L", "--post301", "--post302", "--post303", "--max-time", "120", "-w", "\nHTTP:%{http_code} URL:%{url_effective}",
+         url, "-H", "Accept: application/vnd.github+json", "-H", "Authorization: Bearer " + token,
+         "-H", "X-GitHub-Api-Version: 2022-11-28", "-H", "Content-Type: application/json", "--data-binary", "@-"],
+        input=payload, capture_output=True, text=True)
+    out = r.stdout
+    body, _, tail = out.rpartition("\nHTTP:")
+    return tail.strip(), body if body else (r.stderr.strip() or out)
 
 def ask(prompt):
-    """Consulta a GitHub Models. Si la respuesta no es JSON válido, el error trae estado, URL final y cuerpo para diagnosticar."""
+    """Consulta a GitHub Models. Si todo falla, el error trae el detalle de cada intento."""
     payload = json.dumps({"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}]})
     token = os.environ["GITHUB_TOKEN"]
     diag = []
     for url in ENDPOINTS:
         for attempt in range(2):
-            status, final, body = _post(url, payload, token)
+            status, final, body, chain = _post(url, payload, token)
             try:
                 return json.loads(body)["choices"][0]["message"]["content"] or ""
             except Exception:
-                diag.append("%s -> HTTP %s en %s: %r" % (url, status, final, body[:200]))
+                diag.append("urllib %s | HTTP %s | %s | %r" % (" > ".join(chain), status, final, body[:150]))
                 if status == 429 and attempt == 0:
                     time.sleep(30); continue
                 break
-    raise RuntimeError("Respuesta inesperada de GitHub Models | " + " | ".join(diag))
+        tail, body = _curl(url, payload, token)
+        try:
+            return json.loads(body)["choices"][0]["message"]["content"] or ""
+        except Exception:
+            diag.append("curl %s | %s | %r" % (url, tail, body[:150]))
+    raise RuntimeError("Respuesta inesperada de GitHub Models || " + " || ".join(diag))
 
 def extract(st, text, today):
     items = []
@@ -146,7 +165,7 @@ def main():
             # si falla una fuente, conserva lo último bueno de esa cadena (sin vencidas)
             old = normalize([p for p in prev.get("promos", []) if p.get("st") == st], st, today)
             promos += old
-            meta[st] = {"ok": False, "error": (type(e).__name__ + ": " + str(e))[:300], "kept_previous": len(old)}
+            meta[st] = {"ok": False, "error": (type(e).__name__ + ": " + str(e))[:900], "kept_previous": len(old)}
             print(f"{st}: FALLÓ ({e}); se conservan {len(old)} anteriores", file=sys.stderr)
     json.dump({"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
                "meta": meta, "promos": promos}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
