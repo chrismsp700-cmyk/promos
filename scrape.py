@@ -137,6 +137,23 @@ def extract(st, text, today):
             seen.add(k); uniq.append(p)
     return uniq
 
+def load_manual(today):
+    """Promos de manual.json (no dependen de la IA). Devuelve (promos, cadenas_con_lista_oficial).
+    Si un elemento trae "replace": true, se descarta lo automático de esa cadena."""
+    try:
+        items = json.load(open("manual.json", encoding="utf-8"))
+        items = items.get("promos", []) if isinstance(items, dict) else items
+    except Exception:
+        return [], set()
+    out, rep = [], set()
+    for p in items if isinstance(items, list) else []:
+        if isinstance(p, dict) and p.get("st"):
+            st = str(p["st"])[:30]
+            if p.get("replace"):
+                rep.add(st.lower())
+            out += normalize([p], st, today)
+    return out, rep
+
 def main():
     today = datetime.date.today().isoformat()
     try:
@@ -160,6 +177,12 @@ def main():
             promos += old
             meta[st] = {"ok": False, "error": (type(e).__name__ + ": " + str(e))[:900], "kept_previous": len(old)}
             print(f"{st}: FALLÓ ({e}); se conservan {len(old)} anteriores", file=sys.stderr)
+    man, rep = load_manual(today)
+    key = lambda p: (p["st"].lower(), p["pm"].lower(), tuple(p["days"]))
+    mk = {key(p) for p in man}
+    promos = [p for p in promos if p["st"].lower() not in rep and key(p) not in mk] + man   # lo manual manda sobre lo automático
+    if man:
+        meta["Manual"] = {"ok": True, "n": len(man)}
     json.dump({"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
                "meta": meta, "promos": promos}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

@@ -1,0 +1,9 @@
+[
+  {"st": "Shell", "pm": "Banco Security", "d": "$100/L", "days": [0], "valid_to": null, "replace": true},
+  {"st": "Shell", "pm": "Mercado Pago (cuenta/prepago)", "d": "$50/L", "days": [1], "valid_to": null},
+  {"st": "Shell", "pm": "Mercado Pago (prepago)", "d": "$150/L", "days": [2], "valid_to": null},
+  {"st": "Shell", "pm": "CMR Banco Falabella", "d": "$100/L", "days": [3], "valid_to": null},
+  {"st": "Shell", "pm": "Scotiabank", "d": "hasta $200/L", "days": [4], "valid_to": null},
+  {"st": "Shell", "pm": "Tenpo", "d": "$50–$300, cashback", "days": [5], "valid_to": null},
+  {"st": "Shell", "pm": "Banco BICE", "d": "$100/L", "days": [6], "valid_to": null}
+]
