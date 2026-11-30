@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T02:47+00:00",
+ "updated": "2026-11-30T03:03+00:00",
  "meta": {
   "Copec": {
    "ok": true,
@@ -12,6 +12,10 @@
   "Aramco": {
    "ok": true,
    "n": 6
+  },
+  "Manual": {
+   "ok": true,
+   "n": 7
   }
  },
  "promos": [
@@ -26,7 +30,7 @@
   },
   {
    "st": "Copec",
-   "pm": "Cencosud Scotiabank",
+   "pm": "Cencosud Scotiabank Mastercard",
    "d": "$100/L",
    "days": [
     1
@@ -79,7 +83,7 @@
   },
   {
    "st": "Copec",
-   "pm": "Itaú",
+   "pm": "Itaú Legend",
    "d": "$100/L",
    "days": [
     2
@@ -107,7 +111,7 @@
   {
    "st": "Copec",
    "pm": "Visa Scotiabank",
-   "d": "$50/L",
+   "d": "from $50/L",
    "days": [
     3
    ],
@@ -140,7 +144,7 @@
   {
    "st": "Copec",
    "pm": "Bci",
-   "d": "7% cashback, tope $7.000",
+   "d": "7% cashback, tope $7.000 diario",
    "days": [
     4
    ],
@@ -148,8 +152,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Tenpo",
-   "d": "$50/L",
+   "pm": "Tenpo Mastercard",
+   "d": "from $50/L",
    "days": [
     5
    ],
@@ -172,24 +176,6 @@
     5
    ],
    "valid_to": null
-  },
-  {
-   "st": "Shell",
-   "pm": "Mercado Pago",
-   "d": "descuento en combustible",
-   "days": [
-    1
-   ],
-   "valid_to": "2026-11-30"
-  },
-  {
-   "st": "Shell",
-   "pm": "Tenpo",
-   "d": "descuento en combustible",
-   "days": [
-    5
-   ],
-   "valid_to": "2026-11-30"
   },
   {
    "st": "Aramco",
@@ -240,6 +226,69 @@
    "st": "Aramco",
    "pm": "sbpay",
    "d": "$150/L",
+   "days": [
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Banco Security",
+   "d": "$100/L",
+   "days": [
+    0
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Mercado Pago (cuenta/prepago)",
+   "d": "$50/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Mercado Pago (prepago)",
+   "d": "$150/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "CMR Banco Falabella",
+   "d": "$100/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Scotiabank",
+   "d": "hasta $200/L",
+   "days": [
+    4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Tenpo",
+   "d": "$50–$300, cashback",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Banco BICE",
+   "d": "$100/L",
    "days": [
     6
    ],
