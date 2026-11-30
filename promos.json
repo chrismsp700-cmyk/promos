@@ -1,21 +1,249 @@
 {
- "updated": "2026-11-30T02:40+00:00",
+ "updated": "2026-11-30T02:47+00:00",
  "meta": {
   "Copec": {
-   "ok": false,
-   "error": "RuntimeError: Groq falló || llama-3.3-70b-versatile HTTP 404 '{\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model' || llama-3.1-8b-instant HTTP 404 '{\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_no'",
-   "kept_previous": 0
+   "ok": true,
+   "n": 16
   },
   "Shell": {
-   "ok": false,
-   "error": "RuntimeError: Groq falló || llama-3.3-70b-versatile HTTP 404 '{\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model' || llama-3.1-8b-instant HTTP 404 '{\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_no'",
-   "kept_previous": 0
+   "ok": true,
+   "n": 2
   },
   "Aramco": {
-   "ok": false,
-   "error": "RuntimeError: Groq falló || llama-3.3-70b-versatile HTTP 404 '{\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model' || llama-3.1-8b-instant HTTP 404 '{\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_no'",
-   "kept_previous": 0
+   "ok": true,
+   "n": 6
   }
  },
- "promos": []
+ "promos": [
+  {
+   "st": "Copec",
+   "pm": "Jumbo Prime",
+   "d": "$100/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Cencosud Scotiabank",
+   "d": "$100/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Caja Los Andes",
+   "d": "$15/L",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Lider Bci",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "BICE Limitless",
+   "d": "$100/L",
+   "days": [
+    0
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
+   "days": [
+    0,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Itaú",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Banco Internacional",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Machbank",
+   "d": "$100/L",
+   "days": [
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Visa Scotiabank",
+   "d": "$50/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Rutpay BancoEstado",
+   "d": "$50/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Copec Pay",
+   "d": "$10/L",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Bci",
+   "d": "7% cashback, tope $7.000",
+   "days": [
+    4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Tenpo",
+   "d": "$50/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch Debit",
+   "d": "$100/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch Credit",
+   "d": "$200/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Shell",
+   "pm": "Mercado Pago",
+   "d": "descuento en combustible",
+   "days": [
+    1
+   ],
+   "valid_to": "2026-11-30"
+  },
+  {
+   "st": "Shell",
+   "pm": "Tenpo",
+   "d": "descuento en combustible",
+   "days": [
+    5
+   ],
+   "valid_to": "2026-11-30"
+  },
+  {
+   "st": "Aramco",
+   "pm": "Consorcio",
+   "d": "$150/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Hites",
+   "d": "$200/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Ripley",
+   "d": "$150/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "ABC",
+   "d": "$150/L",
+   "days": [
+    4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Tenpo",
+   "d": "$300/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "sbpay",
+   "d": "$150/L",
+   "days": [
+    6
+   ],
+   "valid_to": null
+  }
+ ]
 }
