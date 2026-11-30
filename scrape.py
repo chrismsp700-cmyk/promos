@@ -7,8 +7,8 @@ SOURCES = {
     "Shell": "https://goplus.shell.cl/beneficios/",
     "Aramco": "https://www.aramcoestaciones.cl/alianzas-y-beneficios",
 }
-MODEL = "openai/gpt-4.1-mini"   # gratis vía GitHub Models (sin clave: usa el GITHUB_TOKEN del workflow)
-API = "https://models.github.ai/inference/chat/completions"
+MODELS = [os.environ.get("GROQ_MODEL") or "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]   # gratis en Groq; si el 1.º falla se usa el 2.º
+API = "https://api.groq.com/openai/v1/chat/completions"
 CHUNK = 12000                    # el plan gratis limita el tamaño de cada consulta; se parte el texto
 OUT = "promos.json"
 
@@ -63,67 +63,32 @@ def chunks(text, n=CHUNK, maxn=4):
         out.append(cur)
     return out[:maxn]
 
-ENDPOINTS = [API, "https://models.inference.ai.azure.com/chat/completions"]   # el 2.º es el endpoint clásico, de respaldo
-
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **k):
-        return None
-
-def _post(url, payload, token, hops=5):
-    """POST que sigue redirecciones reenviando cuerpo y clave. Nunca lanza: devuelve (estado, url_final, cuerpo, cadena)."""
-    opener = urllib.request.build_opener(_NoRedirect)
-    chain = [url]
-    for _ in range(hops):
-        req = urllib.request.Request(url, data=payload.encode("utf-8"), method="POST", headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": "Bearer " + token,
-            "X-GitHub-Api-Version": "2022-11-28",
-            "Content-Type": "application/json"})
-        try:
-            r = opener.open(req, timeout=120)
-            return r.status, url, r.read().decode("utf-8", "replace"), chain + ["headers:" + str({k: v for k, v in r.headers.items() if k.lower() in ("server", "via", "content-type", "x-github-request-id", "x-ratelimit-remaining", "retry-after")})]
-        except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", "replace")
-            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
-                url = urllib.parse.urljoin(url, e.headers["Location"])
-                chain.append("%s %s" % (e.code, url))
-                continue
-            return e.code, url, body, chain + ["headers:" + str(dict(e.headers.items()))[:300]]
-        except Exception as e:
-            return 0, url, "%s: %s" % (type(e).__name__, e), chain
-    return 0, url, "demasiadas redirecciones", chain
-
-def _curl(url, payload, token):
-    r = subprocess.run(
-        ["curl", "-sS", "-L", "--post301", "--post302", "--post303", "--max-time", "120", "-w", "\nHTTP:%{http_code} URL:%{url_effective}",
-         url, "-H", "Accept: application/vnd.github+json", "-H", "Authorization: Bearer " + token,
-         "-H", "X-GitHub-Api-Version: 2022-11-28", "-H", "Content-Type: application/json", "--data-binary", "@-"],
-        input=payload, capture_output=True, text=True)
-    out = r.stdout
-    body, _, tail = out.rpartition("\nHTTP:")
-    return tail.strip(), body if body else (r.stderr.strip() or out)
-
 def ask(prompt):
-    """Consulta a GitHub Models. Si todo falla, el error trae el detalle de cada intento."""
-    payload = json.dumps({"model": MODEL, "temperature": 0, "messages": [{"role": "user", "content": prompt}]})
-    token = os.environ["GITHUB_TOKEN"]
+    """Consulta a Groq (API compatible con OpenAI). Si falla, el error trae estado y respuesta para diagnosticar."""
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("Falta el secreto GROQ_API_KEY (Settings > Secrets and variables > Actions)")
     diag = []
-    for url in ENDPOINTS:
-        for attempt in range(2):
-            status, final, body, chain = _post(url, payload, token)
+    for model in MODELS:
+        payload = json.dumps({"model": model, "temperature": 0, "messages": [{"role": "user", "content": prompt}]})
+        for attempt in range(3):
+            req = urllib.request.Request(API, data=payload.encode("utf-8"), method="POST", headers={
+                "Authorization": "Bearer " + key, "Content-Type": "application/json",
+                "Accept": "application/json", "User-Agent": "promos-bot/1.0"})
             try:
-                return json.loads(body)["choices"][0]["message"]["content"] or ""
-            except Exception:
-                diag.append("urllib %s | HTTP %s | %s | %r" % (" > ".join(chain), status, final, body[:150]))
-                if status == 429 and attempt == 0:
-                    time.sleep(30); continue
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"] or ""
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", "replace")
+                diag.append("%s HTTP %s %r" % (model, e.code, body[:150]))
+                if e.code == 429 and attempt < 2:
+                    wait = e.headers.get("retry-after")
+                    time.sleep(min(int(wait) if wait and wait.isdigit() else 20, 60)); continue
                 break
-        tail, body = _curl(url, payload, token)
-        try:
-            return json.loads(body)["choices"][0]["message"]["content"] or ""
-        except Exception:
-            diag.append("curl %s | %s | %r" % (url, tail, body[:150]))
-    raise RuntimeError("Respuesta inesperada de GitHub Models || " + " || ".join(diag))
+            except Exception as e:
+                diag.append("%s %s: %s" % (model, type(e).__name__, e))
+                break
+    raise RuntimeError("Groq falló || " + " || ".join(diag))
 
 def extract(st, text, today):
     items = []

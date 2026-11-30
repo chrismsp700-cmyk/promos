@@ -5,7 +5,6 @@ on:
   workflow_dispatch:        # botón para correrlo a mano
 permissions:
   contents: write
-  models: read            # inferencia gratis de GitHub Models
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -16,7 +15,7 @@ jobs:
       - run: pip install playwright && playwright install --with-deps chromium
       - run: python scrape.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - run: |
           git config user.name "promos-bot"
           git config user.email "promos-bot@users.noreply.github.com"
