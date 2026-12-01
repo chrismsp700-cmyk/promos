@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30T11:00+00:00",
+ "updated": "2026-12-01T11:59+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 16
+   "n": 14
   },
   "Shell": {
    "ok": false,
@@ -22,19 +22,28 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Jumbo Prime",
+   "pm": "Itaú",
    "d": "$100/L",
    "days": [
-    1
+    2
    ],
    "valid_to": null
   },
   {
    "st": "Copec",
-   "pm": "Cencosud Scotiabank Mastercard",
+   "pm": "Banco Internacional",
    "d": "$100/L",
    "days": [
-    1
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Rutpay BancoEstado",
+   "d": "$50/L",
+   "days": [
+    2
    ],
    "valid_to": null
   },
@@ -50,15 +59,6 @@
     4,
     5,
     6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Lider Bci",
-   "d": "$100/L",
-   "days": [
-    2
    ],
    "valid_to": null
   },
@@ -84,24 +84,6 @@
   },
   {
    "st": "Copec",
-   "pm": "Itaú Legend",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Banco Internacional",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Machbank",
    "d": "$100/L",
    "days": [
@@ -115,15 +97,6 @@
    "d": "$50/L",
    "days": [
     3
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Rutpay",
-   "d": "$50/L",
-   "days": [
-    2
    ],
    "valid_to": null
   },
@@ -144,8 +117,17 @@
   },
   {
    "st": "Copec",
+   "pm": "Cencosud Scotiabank",
+   "d": "$100/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Bci",
-   "d": "7% cashback, tope $7,000",
+   "d": "7% cashback $7k cap",
    "days": [
     4
    ],
@@ -162,8 +144,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$100/L (débito/prepago)",
+   "pm": "Coopeuch Debit",
+   "d": "$100/L",
    "days": [
     5
    ],
@@ -171,8 +153,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$200/L (crédito)",
+   "pm": "Coopeuch Credit",
+   "d": "$200/L",
    "days": [
     5
    ],
@@ -217,7 +199,7 @@
   {
    "st": "Aramco",
    "pm": "Tenpo",
-   "d": "Hasta $150/L",
+   "d": "Hasta $300/L",
    "days": [
     5
    ],
