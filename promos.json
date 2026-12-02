@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T11:59+00:00",
+ "updated": "2026-12-02T12:05+00:00",
  "meta": {
   "Copec": {
    "ok": true,
@@ -22,28 +22,10 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Itaú",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Banco Internacional",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Rutpay BancoEstado",
+   "pm": "Visa Scotiabank",
    "d": "$50/L",
    "days": [
-    2
+    3
    ],
    "valid_to": null
   },
@@ -59,6 +41,15 @@
     4,
     5,
     6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Lider Bci",
+   "d": "$100/L",
+   "days": [
+    2
    ],
    "valid_to": null
   },
@@ -84,6 +75,15 @@
   },
   {
    "st": "Copec",
+   "pm": "Banco Internacional",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Machbank",
    "d": "$100/L",
    "days": [
@@ -93,10 +93,10 @@
   },
   {
    "st": "Copec",
-   "pm": "Visa Scotiabank",
+   "pm": "Rutpay",
    "d": "$50/L",
    "days": [
-    3
+    2
    ],
    "valid_to": null
   },
@@ -127,7 +127,7 @@
   {
    "st": "Copec",
    "pm": "Bci",
-   "d": "7% cashback $7k cap",
+   "d": "7% cashback, tope $7.000",
    "days": [
     4
    ],
@@ -199,7 +199,7 @@
   {
    "st": "Aramco",
    "pm": "Tenpo",
-   "d": "Hasta $300/L",
+   "d": "Hasta $150/L",
    "days": [
     5
    ],
