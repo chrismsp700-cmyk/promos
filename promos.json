@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-03T12:07+00:00",
+ "updated": "2026-12-04T10:49+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 13
+   "n": 16
   },
   "Shell": {
    "ok": false,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 6
+   "n": 5
   },
   "Manual": {
    "ok": true,
@@ -22,10 +22,39 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Bci",
-   "d": "7% cashback, tope $7.000",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
    "days": [
-    4
+    0,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Tenpo",
+   "d": "$50/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch",
+   "d": "$100/L (débito/prepago)",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch",
+   "d": "$200/L (crédito)",
+   "days": [
+    5
    ],
    "valid_to": null
   },
@@ -82,8 +111,17 @@
   },
   {
    "st": "Copec",
+   "pm": "Jumbo Prime",
+   "d": "$100/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Visa Scotiabank",
-   "d": "Desde $50/L",
+   "d": "$50/L",
    "days": [
     3
    ],
@@ -95,6 +133,15 @@
    "d": "$50/L",
    "days": [
     2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Automóvil Club",
+   "d": "$50/L",
+   "days": [
+    3
    ],
    "valid_to": null
   },
@@ -124,28 +171,10 @@
   },
   {
    "st": "Copec",
-   "pm": "Tenpo",
-   "d": "Desde $50/L",
+   "pm": "Bci",
+   "d": "7% cashback, tope $7.000",
    "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch Débito/Prepago",
-   "d": "$100/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch Crédito",
-   "d": "$200/L",
-   "days": [
-    5
+    4
    ],
    "valid_to": null
   },
@@ -161,7 +190,7 @@
   {
    "st": "Aramco",
    "pm": "Hites",
-   "d": "$200/L",
+   "d": "Hasta $200/L",
    "days": [
     2
    ],
@@ -170,7 +199,7 @@
   {
    "st": "Aramco",
    "pm": "Ripley",
-   "d": "$150/L",
+   "d": "Hasta $150/L",
    "days": [
     3
    ],
@@ -182,15 +211,6 @@
    "d": "$150/L",
    "days": [
     4
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
-   "pm": "Tenpo",
-   "d": "$300/L",
-   "days": [
-    5
    ],
    "valid_to": null
   },
