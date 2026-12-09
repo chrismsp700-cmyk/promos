@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-08T10:50+00:00",
+ "updated": "2026-12-09T11:33+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 14
+   "n": 13
   },
   "Shell": {
    "ok": false,
@@ -22,34 +22,16 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Bci",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "BancoInt",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Rutpay",
+   "pm": "Visa Scotiabank",
    "d": "$50/L",
    "days": [
-    2
+    3
    ],
    "valid_to": null
   },
   {
    "st": "Copec",
-   "pm": "CajaLosAndes",
+   "pm": "Caja Los Andes",
    "d": "$15/L",
    "days": [
     0,
@@ -64,7 +46,16 @@
   },
   {
    "st": "Copec",
-   "pm": "BICE",
+   "pm": "Lider Bci",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "BICE Limitless",
    "d": "$100/L",
    "days": [
     0
@@ -73,12 +64,21 @@
   },
   {
    "st": "Copec",
-   "pm": "Santander",
+   "pm": "Santander Consumer",
    "d": "$100/L",
    "days": [
     0,
     5,
     6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Banco Internacional",
+   "d": "$100/L",
+   "days": [
+    2
    ],
    "valid_to": null
   },
@@ -93,16 +93,16 @@
   },
   {
    "st": "Copec",
-   "pm": "VisaScotiabank",
+   "pm": "Rutpay",
    "d": "$50/L",
    "days": [
-    3
+    2
    ],
    "valid_to": null
   },
   {
    "st": "Copec",
-   "pm": "CopecPay",
+   "pm": "Copec Pay",
    "d": "$10/L",
    "days": [
     0,
@@ -117,7 +117,7 @@
   },
   {
    "st": "Copec",
-   "pm": "Cencosud",
+   "pm": "Cencosud Scotiabank",
    "d": "$100/L",
    "days": [
     1
@@ -145,16 +145,7 @@
   {
    "st": "Copec",
    "pm": "Coopeuch",
-   "d": "$100/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$200/L",
+   "d": "$100/L (débito/prepago), $200/L (crédito)",
    "days": [
     5
    ],
@@ -199,7 +190,7 @@
   {
    "st": "Aramco",
    "pm": "Tenpo",
-   "d": "Hasta $300/L",
+   "d": "Hasta $150/L",
    "days": [
     5
    ],
