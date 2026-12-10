@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T11:33+00:00",
+ "updated": "2026-12-10T11:29+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 13
+   "n": 15
   },
   "Shell": {
    "ok": false,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 6
+   "n": 5
   },
   "Manual": {
    "ok": true,
@@ -22,10 +22,10 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Visa Scotiabank",
-   "d": "$50/L",
+   "pm": "Bci",
+   "d": "7% cashback, tope $7.000",
    "days": [
-    3
+    4
    ],
    "valid_to": null
   },
@@ -93,7 +93,25 @@
   },
   {
    "st": "Copec",
-   "pm": "Rutpay",
+   "pm": "Jumbo Prime",
+   "d": "$100/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Visa Scotiabank",
+   "d": "Desde $50/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Rutpay BancoEstado",
    "d": "$50/L",
    "days": [
     2
@@ -126,17 +144,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Bci",
-   "d": "7% cashback, tope $7.000",
-   "days": [
-    4
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Tenpo",
-   "d": "$50/L",
+   "d": "Desde $50/L",
    "days": [
     5
    ],
@@ -145,7 +154,16 @@
   {
    "st": "Copec",
    "pm": "Coopeuch",
-   "d": "$100/L (débito/prepago), $200/L (crédito)",
+   "d": "$100/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch",
+   "d": "$200/L",
    "days": [
     5
    ],
@@ -166,15 +184,6 @@
    "d": "Hasta $200/L",
    "days": [
     2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
-   "pm": "Ripley",
-   "d": "Hasta $150/L",
-   "days": [
-    3
    ],
    "valid_to": null
   },
