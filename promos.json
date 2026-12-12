@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11T11:23+00:00",
+ "updated": "2026-12-12T10:53+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 14
+   "n": 15
   },
   "Shell": {
    "ok": false,
@@ -20,35 +20,6 @@
   }
  },
  "promos": [
-  {
-   "st": "Copec",
-   "pm": "Santander Consumer",
-   "d": "$100/L",
-   "days": [
-    0,
-    5,
-    6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Tenpo",
-   "d": "Desde $50/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$100/L débito, $200/L crédito",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
   {
    "st": "Copec",
    "pm": "Caja Los Andes",
@@ -84,6 +55,17 @@
   },
   {
    "st": "Copec",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
+   "days": [
+    0,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Banco Internacional",
    "d": "$100/L",
    "days": [
@@ -93,7 +75,7 @@
   },
   {
    "st": "Copec",
-   "pm": "machbank",
+   "pm": "Machbank",
    "d": "$100/L",
    "days": [
     6
@@ -112,7 +94,7 @@
   {
    "st": "Copec",
    "pm": "Visa Scotiabank",
-   "d": "Desde $50/L",
+   "d": "$50/L",
    "days": [
     3
    ],
@@ -157,6 +139,33 @@
    "d": "7% cashback, tope $7.000",
    "days": [
     4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Tenpo",
+   "d": "$50/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch Debit",
+   "d": "$100/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch Credit",
+   "d": "$200/L",
+   "days": [
+    5
    ],
    "valid_to": null
   },
