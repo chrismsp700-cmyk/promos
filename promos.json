@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T10:53+00:00",
+ "updated": "2026-12-13T11:07+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 15
+   "n": 13
   },
   "Shell": {
    "ok": false,
@@ -20,6 +20,26 @@
   }
  },
  "promos": [
+  {
+   "st": "Copec",
+   "pm": "BICE Limitless",
+   "d": "$100/L",
+   "days": [
+    0
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
+   "days": [
+    0,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
   {
    "st": "Copec",
    "pm": "Caja Los Andes",
@@ -46,26 +66,6 @@
   },
   {
    "st": "Copec",
-   "pm": "BICE Limitless",
-   "d": "$100/L",
-   "days": [
-    0
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Santander Consumer",
-   "d": "$100/L",
-   "days": [
-    0,
-    5,
-    6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Banco Internacional",
    "d": "$100/L",
    "days": [
@@ -75,19 +75,10 @@
   },
   {
    "st": "Copec",
-   "pm": "Machbank",
+   "pm": "machbank",
    "d": "$100/L",
    "days": [
     6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Jumbo Prime",
-   "d": "$100/L",
-   "days": [
-    1
    ],
    "valid_to": null
   },
@@ -153,17 +144,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch Debit",
-   "d": "$100/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch Credit",
-   "d": "$200/L",
+   "pm": "Coopeuch",
+   "d": "$100/$200 per L",
    "days": [
     5
    ],
