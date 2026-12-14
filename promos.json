@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-13T11:07+00:00",
+ "updated": "2026-12-14T11:45+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 13
+   "n": 15
   },
   "Shell": {
    "ok": false,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 4
+   "n": 6
   },
   "Manual": {
    "ok": true,
@@ -22,21 +22,19 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "BICE Limitless",
+   "pm": "Jumbo Prime",
    "d": "$100/L",
    "days": [
-    0
+    1
    ],
    "valid_to": null
   },
   {
    "st": "Copec",
-   "pm": "Santander Consumer",
+   "pm": "Cencosud Scotiabank",
    "d": "$100/L",
    "days": [
-    0,
-    5,
-    6
+    1
    ],
    "valid_to": null
   },
@@ -61,6 +59,26 @@
    "d": "$100/L",
    "days": [
     2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "BICE Limitless",
+   "d": "$100/L",
+   "days": [
+    0
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
+   "days": [
+    0,
+    5,
+    6
    ],
    "valid_to": null
   },
@@ -93,7 +111,7 @@
   },
   {
    "st": "Copec",
-   "pm": "Rutpay BancoEstado",
+   "pm": "Rutpay",
    "d": "$50/L",
    "days": [
     2
@@ -117,15 +135,6 @@
   },
   {
    "st": "Copec",
-   "pm": "Cencosud Scotiabank",
-   "d": "$100/L",
-   "days": [
-    1
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Bci",
    "d": "7% cashback, tope $7.000",
    "days": [
@@ -144,8 +153,17 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$100/$200 per L",
+   "pm": "Coopeuch Debit",
+   "d": "$100/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch Credit",
+   "d": "$200/L",
    "days": [
     5
    ],
@@ -171,10 +189,28 @@
   },
   {
    "st": "Aramco",
+   "pm": "Ripley",
+   "d": "Hasta $150/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
    "pm": "ABC",
    "d": "$150/L",
    "days": [
     4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Tenpo",
+   "d": "Hasta $300/L",
+   "days": [
+    5
    ],
    "valid_to": null
   },
