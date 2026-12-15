@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-14T11:45+00:00",
+ "updated": "2026-12-15T11:28+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 15
+   "n": 13
   },
   "Shell": {
    "ok": false,
@@ -22,41 +22,26 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Jumbo Prime",
-   "d": "$100/L",
-   "days": [
-    1
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Cencosud Scotiabank",
-   "d": "$100/L",
-   "days": [
-    1
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Caja Los Andes",
-   "d": "$15/L",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Lider Bci",
-   "d": "$100/L",
+   "d": "$100/lt",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Banco Internacional",
+   "d": "$100/lt",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Rutpay BancoEstado",
+   "d": "$50/lt",
    "days": [
     2
    ],
@@ -65,7 +50,7 @@
   {
    "st": "Copec",
    "pm": "BICE Limitless",
-   "d": "$100/L",
+   "d": "$100/lt",
    "days": [
     0
    ],
@@ -74,7 +59,7 @@
   {
    "st": "Copec",
    "pm": "Santander Consumer",
-   "d": "$100/L",
+   "d": "$100/lt",
    "days": [
     0,
     5,
@@ -84,17 +69,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Banco Internacional",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "machbank",
-   "d": "$100/L",
+   "d": "$100/lt",
    "days": [
     6
    ],
@@ -103,7 +79,7 @@
   {
    "st": "Copec",
    "pm": "Visa Scotiabank",
-   "d": "$50/L",
+   "d": "$50/lt",
    "days": [
     3
    ],
@@ -111,17 +87,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Rutpay",
-   "d": "$50/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Copec Pay",
-   "d": "$10/L",
+   "d": "$10/lt",
    "days": [
     0,
     1,
@@ -130,6 +97,15 @@
     4,
     5,
     6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Cencosud Scotiabank",
+   "d": "$100/lt",
+   "days": [
+    1
    ],
    "valid_to": null
   },
@@ -145,7 +121,7 @@
   {
    "st": "Copec",
    "pm": "Tenpo",
-   "d": "$50/L",
+   "d": "$50/lt",
    "days": [
     5
    ],
@@ -153,8 +129,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch Debit",
-   "d": "$100/L",
+   "pm": "Coopeuch",
+   "d": "$100/lt (débito/prepago)",
    "days": [
     5
    ],
@@ -162,8 +138,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch Credit",
-   "d": "$200/L",
+   "pm": "Coopeuch",
+   "d": "$200/lt (crédito)",
    "days": [
     5
    ],
@@ -172,7 +148,7 @@
   {
    "st": "Aramco",
    "pm": "Consorcio",
-   "d": "$150/L",
+   "d": "$150",
    "days": [
     1
    ],
@@ -181,7 +157,7 @@
   {
    "st": "Aramco",
    "pm": "Hites",
-   "d": "Hasta $200/L",
+   "d": "Hasta $200",
    "days": [
     2
    ],
@@ -190,7 +166,7 @@
   {
    "st": "Aramco",
    "pm": "Ripley",
-   "d": "Hasta $150/L",
+   "d": "Hasta $150",
    "days": [
     3
    ],
@@ -199,7 +175,7 @@
   {
    "st": "Aramco",
    "pm": "ABC",
-   "d": "$150/L",
+   "d": "$150",
    "days": [
     4
    ],
@@ -208,7 +184,7 @@
   {
    "st": "Aramco",
    "pm": "Tenpo",
-   "d": "Hasta $300/L",
+   "d": "Hasta $300",
    "days": [
     5
    ],
@@ -217,7 +193,7 @@
   {
    "st": "Aramco",
    "pm": "sbpay",
-   "d": "$150/L",
+   "d": "$150",
    "days": [
     6
    ],
