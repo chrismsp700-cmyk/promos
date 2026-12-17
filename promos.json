@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T10:38+00:00",
+ "updated": "2026-12-17T10:30+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 14
+   "n": 16
   },
   "Shell": {
    "ok": false,
@@ -22,10 +22,28 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Visa Scotiabank",
-   "d": "$50/L",
+   "pm": "Bci",
+   "d": "7% cashback, tope $7.000",
    "days": [
-    3
+    4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Itaú",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Lider Bci",
+   "d": "$100/L",
+   "days": [
+    2
    ],
    "valid_to": null
   },
@@ -41,15 +59,6 @@
     4,
     5,
     6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Lider Bci",
-   "d": "$100/L",
-   "days": [
-    2
    ],
    "valid_to": null
   },
@@ -84,7 +93,7 @@
   },
   {
    "st": "Copec",
-   "pm": "Machbank",
+   "pm": "machbank",
    "d": "$100/L",
    "days": [
     6
@@ -93,7 +102,25 @@
   },
   {
    "st": "Copec",
-   "pm": "Rutpay BancoEstado",
+   "pm": "Jumbo Prime",
+   "d": "$100/L",
+   "days": [
+    1
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Visa Scotiabank",
+   "d": "Desde $50/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Rutpay (BancoEstado)",
    "d": "$50/L",
    "days": [
     2
@@ -126,17 +153,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Bci",
-   "d": "7% cashback, tope $7.000",
-   "days": [
-    4
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Tenpo",
-   "d": "$50/L",
+   "d": "Desde $50/L",
    "days": [
     5
    ],
@@ -145,7 +163,7 @@
   {
    "st": "Copec",
    "pm": "Coopeuch",
-   "d": "$100/L",
+   "d": "$100/L (débito/prepago)",
    "days": [
     5
    ],
@@ -154,7 +172,7 @@
   {
    "st": "Copec",
    "pm": "Coopeuch",
-   "d": "$200/L",
+   "d": "$200/L (crédito)",
    "days": [
     5
    ],
@@ -172,7 +190,7 @@
   {
    "st": "Aramco",
    "pm": "Hites",
-   "d": "Hasta $200/L",
+   "d": "$200/L",
    "days": [
     2
    ],
