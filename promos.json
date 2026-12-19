@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T10:31+00:00",
+ "updated": "2026-12-19T10:21+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 16
+   "n": 15
   },
   "Shell": {
    "ok": false,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 5
+   "n": 6
   },
   "Manual": {
    "ok": true,
@@ -20,44 +20,6 @@
   }
  },
  "promos": [
-  {
-   "st": "Copec",
-   "pm": "Santander Consumer",
-   "d": "$100/L",
-   "days": [
-    0,
-    5,
-    6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Tenpo",
-   "d": "$50/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$100/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$200/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
   {
    "st": "Copec",
    "pm": "Itaú",
@@ -69,7 +31,7 @@
   },
   {
    "st": "Copec",
-   "pm": "Lider Bci",
+   "pm": "Bci",
    "d": "$100/L",
    "days": [
     2
@@ -97,6 +59,17 @@
    "d": "$100/L",
    "days": [
     0
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
+   "days": [
+    0,
+    5,
+    6
    ],
    "valid_to": null
   },
@@ -179,6 +152,24 @@
    "valid_to": null
   },
   {
+   "st": "Copec",
+   "pm": "Tenpo",
+   "d": "$50/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch",
+   "d": "$100/L (débito), $200/L (crédito)",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
    "st": "Aramco",
    "pm": "Consorcio",
    "d": "$150/L",
@@ -193,6 +184,15 @@
    "d": "Hasta $200/L",
    "days": [
     2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Ripley",
+   "d": "Hasta $150/L",
+   "days": [
+    3
    ],
    "valid_to": null
   },
