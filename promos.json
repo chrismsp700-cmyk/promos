@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:37+00:00",
+ "updated": "2026-12-23T10:40+00:00",
  "meta": {
   "Copec": {
    "ok": true,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 7
+   "n": 4
   },
   "Manual": {
    "ok": true,
@@ -20,6 +20,15 @@
   }
  },
  "promos": [
+  {
+   "st": "Copec",
+   "pm": "Visa Scotiabank",
+   "d": "$50/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
   {
    "st": "Copec",
    "pm": "Itaú",
@@ -33,24 +42,6 @@
    "st": "Copec",
    "pm": "Lider Bci",
    "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Banco Internacional",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Rutpay BancoEstado",
-   "d": "$50/L",
    "days": [
     2
    ],
@@ -93,16 +84,10 @@
   },
   {
    "st": "Copec",
-   "pm": "Copec Pay",
-   "d": "$10/L",
+   "pm": "Banco Internacional",
+   "d": "$100/L",
    "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
+    2
    ],
    "valid_to": null
   },
@@ -126,10 +111,25 @@
   },
   {
    "st": "Copec",
-   "pm": "Visa Scotiabank",
+   "pm": "Rutpay",
    "d": "$50/L",
    "days": [
-    3
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Copec Pay",
+   "d": "$10/L",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "valid_to": null
   },
@@ -163,7 +163,7 @@
   {
    "st": "Copec",
    "pm": "Coopeuch",
-   "d": "$100/L",
+   "d": "$100/L (débito/prepago)",
    "days": [
     5
    ],
@@ -172,7 +172,7 @@
   {
    "st": "Copec",
    "pm": "Coopeuch",
-   "d": "$200/L",
+   "d": "$200/L (crédito)",
    "days": [
     5
    ],
@@ -181,7 +181,7 @@
   {
    "st": "Aramco",
    "pm": "Consorcio",
-   "d": "$150",
+   "d": "$150/L",
    "days": [
     1
    ],
@@ -190,7 +190,7 @@
   {
    "st": "Aramco",
    "pm": "Hites",
-   "d": "Hasta $200",
+   "d": "Hasta $200/L",
    "days": [
     2
    ],
@@ -198,17 +198,8 @@
   },
   {
    "st": "Aramco",
-   "pm": "Ripley",
-   "d": "descuento por litro",
-   "days": [
-    3
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
    "pm": "ABC",
-   "d": "$150",
+   "d": "$150/L",
    "days": [
     4
    ],
@@ -216,28 +207,10 @@
   },
   {
    "st": "Aramco",
-   "pm": "Tenpo",
-   "d": "descuento por litro",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
    "pm": "sbpay",
-   "d": "$150",
+   "d": "$150/L",
    "days": [
     6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
-   "pm": "Spin",
-   "d": "descuento por litro",
-   "days": [
-    0
    ],
    "valid_to": null
   },
