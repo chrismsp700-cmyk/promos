@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:40+00:00",
+ "updated": "2026-12-24T10:42+00:00",
  "meta": {
   "Copec": {
    "ok": true,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 4
+   "n": 6
   },
   "Manual": {
    "ok": true,
@@ -22,10 +22,10 @@
  "promos": [
   {
    "st": "Copec",
-   "pm": "Visa Scotiabank",
-   "d": "$50/L",
+   "pm": "Bci",
+   "d": "7% cashback, tope $7.000",
    "days": [
-    3
+    4
    ],
    "valid_to": null
   },
@@ -111,6 +111,15 @@
   },
   {
    "st": "Copec",
+   "pm": "Visa Scotiabank",
+   "d": "Desde $50/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Rutpay",
    "d": "$50/L",
    "days": [
@@ -144,17 +153,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Bci",
-   "d": "7% cashback, tope $7.000",
-   "days": [
-    4
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
    "pm": "Tenpo",
-   "d": "$50/L",
+   "d": "Desde $50/L",
    "days": [
     5
    ],
@@ -198,10 +198,28 @@
   },
   {
    "st": "Aramco",
+   "pm": "Ripley",
+   "d": "Hasta $150/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
    "pm": "ABC",
    "d": "$150/L",
    "days": [
     4
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Tenpo",
+   "d": "Hasta $300/L",
+   "days": [
+    5
    ],
    "valid_to": null
   },
