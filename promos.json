@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T10:35+00:00",
+ "updated": "2026-12-26T10:23+00:00",
  "meta": {
   "Copec": {
    "ok": true,
-   "n": 15
+   "n": 16
   },
   "Shell": {
    "ok": false,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 6
+   "n": 7
   },
   "Manual": {
    "ok": true,
@@ -20,35 +20,6 @@
   }
  },
  "promos": [
-  {
-   "st": "Copec",
-   "pm": "Santander Consumer",
-   "d": "$100/L",
-   "days": [
-    0,
-    5,
-    6
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Tenpo",
-   "d": "$50/L",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$100/L débito, $200/L crédito",
-   "days": [
-    5
-   ],
-   "valid_to": null
-  },
   {
    "st": "Copec",
    "pm": "Itaú",
@@ -93,6 +64,17 @@
   },
   {
    "st": "Copec",
+   "pm": "Santander Consumer",
+   "d": "$100/L",
+   "days": [
+    0,
+    5,
+    6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Banco Internacional",
    "d": "$100/L",
    "days": [
@@ -102,7 +84,7 @@
   },
   {
    "st": "Copec",
-   "pm": "machbank",
+   "pm": "Machbank",
    "d": "$100/L",
    "days": [
     6
@@ -170,6 +152,33 @@
    "valid_to": null
   },
   {
+   "st": "Copec",
+   "pm": "Tenpo",
+   "d": "$50/L",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch",
+   "d": "$100/L (débito/prepago Dale)",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
+   "pm": "Coopeuch",
+   "d": "$200/L (crédito)",
+   "days": [
+    5
+   ],
+   "valid_to": null
+  },
+  {
    "st": "Aramco",
    "pm": "Consorcio",
    "d": "$150/L",
@@ -208,7 +217,7 @@
   {
    "st": "Aramco",
    "pm": "Tenpo",
-   "d": "$300/L",
+   "d": "$150/L",
    "days": [
     5
    ],
@@ -220,6 +229,15 @@
    "d": "$150/L",
    "days": [
     6
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Aramco",
+   "pm": "Spin",
+   "d": "descuento",
+   "days": [
+    0
    ],
    "valid_to": null
   },
