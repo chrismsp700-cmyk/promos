@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:41+00:00",
+ "updated": "2026-12-30T10:37+00:00",
  "meta": {
   "Copec": {
    "ok": true,
@@ -12,7 +12,7 @@
   },
   "Aramco": {
    "ok": true,
-   "n": 6
+   "n": 4
   },
   "Manual": {
    "ok": true,
@@ -20,6 +20,15 @@
   }
  },
  "promos": [
+  {
+   "st": "Copec",
+   "pm": "Visa Scotiabank",
+   "d": "$50/L",
+   "days": [
+    3
+   ],
+   "valid_to": null
+  },
   {
    "st": "Copec",
    "pm": "Itaú",
@@ -33,24 +42,6 @@
    "st": "Copec",
    "pm": "Lider Bci",
    "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Banco Internacional",
-   "d": "$100/L",
-   "days": [
-    2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Copec",
-   "pm": "Rutpay BancoEstado",
-   "d": "$50/L",
    "days": [
     2
    ],
@@ -93,6 +84,15 @@
   },
   {
    "st": "Copec",
+   "pm": "Banco Internacional",
+   "d": "$100/L",
+   "days": [
+    2
+   ],
+   "valid_to": null
+  },
+  {
+   "st": "Copec",
    "pm": "Machbank",
    "d": "$100/L",
    "days": [
@@ -111,10 +111,10 @@
   },
   {
    "st": "Copec",
-   "pm": "Visa Scotiabank",
-   "d": "from $50/L",
+   "pm": "Rutpay",
+   "d": "$50/L",
    "days": [
-    3
+    2
    ],
    "valid_to": null
   },
@@ -154,7 +154,7 @@
   {
    "st": "Copec",
    "pm": "Tenpo",
-   "d": "from $50/L",
+   "d": "$50/L",
    "days": [
     5
    ],
@@ -162,8 +162,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$100/L (débito/prepago)",
+   "pm": "Coopeuch Debit",
+   "d": "$100/L",
    "days": [
     5
    ],
@@ -171,8 +171,8 @@
   },
   {
    "st": "Copec",
-   "pm": "Coopeuch",
-   "d": "$200/L (crédito)",
+   "pm": "Coopeuch Credit",
+   "d": "$200/L",
    "days": [
     5
    ],
@@ -190,18 +190,9 @@
   {
    "st": "Aramco",
    "pm": "Hites",
-   "d": "$200/L",
+   "d": "Hasta $200/L",
    "days": [
     2
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
-   "pm": "Ripley",
-   "d": "$150/L",
-   "days": [
-    3
    ],
    "valid_to": null
   },
@@ -211,15 +202,6 @@
    "d": "$150/L",
    "days": [
     4
-   ],
-   "valid_to": null
-  },
-  {
-   "st": "Aramco",
-   "pm": "Tenpo",
-   "d": "$150/L",
-   "days": [
-    5
    ],
    "valid_to": null
   },
